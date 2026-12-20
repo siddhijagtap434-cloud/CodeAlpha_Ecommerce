@@ -1,0 +1,6 @@
+{
+  "name": "ShopEase",
+  "description": "Discover More. Shop Better. A curated marketplace for timeless fashion, electronics, beauty, and homeware.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
