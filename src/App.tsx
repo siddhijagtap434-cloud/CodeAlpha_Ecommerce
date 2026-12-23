@@ -1,5 +1,7 @@
+
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { fetchProducts } from './api';
 import {
   PRODUCTS,
   INITIAL_CART,
@@ -49,6 +51,28 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<CatalogFilter>('All');
 
+  // Products from MongoDB backend
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [productError, setProductError] = useState('');
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const data = await fetchProducts();
+        setProducts(data);
+        setProductError('');
+      } catch (error) {
+        console.error('Product loading error:', error);
+        setProductError('Unable to load products from the server.');
+      } finally {
+        setLoadingProducts(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
+
   const [cart, setCart] = useState<CartItem[]>(() =>
     readStorage('shopease_cart_v1', INITIAL_CART)
   );
@@ -81,49 +105,37 @@ export default function App() {
   useEffect(() => {
     try {
       window.localStorage.setItem('shopease_cart_v1', JSON.stringify(cart));
-    } catch {
-      // ignore storage errors
-    }
+    } catch {}
   }, [cart]);
 
   useEffect(() => {
     try {
       window.localStorage.setItem('shopease_wishlist_v1', JSON.stringify(wishlistIds));
-    } catch {
-      // ignore storage errors
-    }
+    } catch {}
   }, [wishlistIds]);
 
   useEffect(() => {
     try {
       window.localStorage.setItem('shopease_orders_v1', JSON.stringify(orders));
-    } catch {
-      // ignore storage errors
-    }
+    } catch {}
   }, [orders]);
 
   useEffect(() => {
     try {
       window.localStorage.setItem('shopease_user_v1', JSON.stringify(user));
-    } catch {
-      // ignore storage errors
-    }
+    } catch {}
   }, [user]);
 
   useEffect(() => {
     try {
       window.localStorage.setItem('shopease_coupon_v1', JSON.stringify(appliedCoupon));
-    } catch {
-      // ignore storage errors
-    }
+    } catch {}
   }, [appliedCoupon]);
 
   useEffect(() => {
     try {
       window.localStorage.setItem('shopease_newsletter_v1', JSON.stringify(subscribedEmail));
-    } catch {
-      // ignore storage errors
-    }
+    } catch {}
   }, [subscribedEmail]);
 
   function showToast(msg: string) {
@@ -184,9 +196,7 @@ export default function App() {
   function handleCopyCoupon(code: string) {
     setAppliedCoupon(code);
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).catch(() => {
-        // clipboard may be blocked in sandboxed iframe
-      });
+      navigator.clipboard.writeText(code).catch(() => {});
     }
     showToast(`Coupon ${code} copied & applied to cart`);
   }
@@ -228,19 +238,19 @@ export default function App() {
   }
 
   const trendingProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.isTrending),
-    []
+    () => products.filter((p) => p.isTrending),
+    [products]
   );
 
   const filteredCatalog = useMemo(() => {
     if (activeFilter === 'All') {
-      return PRODUCTS.filter((p) => p.isBestSeller);
+      return products.filter((p) => p.isBestSeller);
     }
     if (activeFilter === 'Offers') {
-      return PRODUCTS.filter((p) => Boolean(p.originalPrice));
+      return products.filter((p) => Boolean(p.originalPrice));
     }
-    return PRODUCTS.filter((p) => p.category === activeFilter);
-  }, [activeFilter]);
+    return products.filter((p) => p.category === activeFilter);
+  }, [activeFilter, products]);
 
   const totalCartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const isCustomFilter =
@@ -255,7 +265,7 @@ export default function App() {
         onDismissAnnouncement={() => setShowAnnouncement(false)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        products={PRODUCTS}
+        products={products}
         onSelectProduct={setSelectedProduct}
         cartCount={totalCartCount}
         wishlistCount={wishlistIds.length}
@@ -266,15 +276,12 @@ export default function App() {
       />
 
       <main className="flex-1 flex flex-col gap-16 pb-16">
-        {/* 1. Hero Banner */}
         <HeroBanner />
 
-        {/* 2. Featured Categories */}
         <FeaturedCategories
           onSelectCategory={(cat) => setActiveFilter(cat)}
         />
 
-        {/* 3. Trending Products */}
         <section
           id="trending"
           className="max-w-7xl w-full mx-auto px-4 md:px-8 flex flex-col gap-8 scroll-mt-24"
@@ -293,6 +300,9 @@ export default function App() {
             </p>
           </div>
 
+          {loadingProducts && <p>Loading products...</p>}
+          {productError && <p className="text-red-600">{productError}</p>}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {trendingProducts.map((product) => (
               <ProductCard
@@ -307,13 +317,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. Special Offers & Discounts Split Banner */}
         <SpecialOffersBanner
           onCopyCoupon={handleCopyCoupon}
           onShopOffers={handleShopOffers}
         />
 
-        {/* 5. Best Sellers (with Quick Category Filter) */}
         <section
           id="bestsellers"
           className="max-w-7xl w-full mx-auto px-4 md:px-8 flex flex-col gap-8 scroll-mt-24"
@@ -388,17 +396,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. Customer Testimonials */}
         <TestimonialsSection />
 
-        {/* 7. Newsletter Subscription */}
         <NewsletterSection
           subscribedEmail={subscribedEmail}
           onSubscribe={handleSubscribe}
         />
       </main>
 
-      {/* 8. Professional Footer */}
       <StoreFooter
         onSelectCategory={(cat) => setActiveFilter(cat)}
         onOpenAccount={handleOpenAccount}
@@ -406,12 +411,11 @@ export default function App() {
         onOpenInfo={(info) => setInfoModal(info)}
       />
 
-      {/* Interactive Drawers & Modals */}
       <CartDrawer
         open={cartOpen}
         onClose={() => setCartOpen(false)}
         cart={cart}
-        products={PRODUCTS}
+        products={products}
         appliedCoupon={appliedCoupon}
         onApplyCoupon={setAppliedCoupon}
         onUpdateQty={handleUpdateQty}
@@ -425,7 +429,7 @@ export default function App() {
         open={wishlistOpen}
         onClose={() => setWishlistOpen(false)}
         wishlistIds={wishlistIds}
-        products={PRODUCTS}
+        products={products}
         onRemove={handleToggleWishlist}
         onMoveToCart={(product) => {
           handleAddToCart(product, product.variants[0]);
@@ -464,7 +468,6 @@ export default function App() {
         onSendSupport={() => showToast('Message sent — our concierge will reply shortly')}
       />
 
-      {/* Toast Notification */}
       {toastMessage && (
         <div
           role="status"
