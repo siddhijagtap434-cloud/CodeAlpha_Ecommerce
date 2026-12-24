@@ -22,10 +22,10 @@ export async function fetchProducts(): Promise<Product[]> {
         ? item.category
         : "Accessories"
     ) as CategoryName,
-    price: item.price,
+    price: Number(item.price),
     rating: 4.5,
     reviews: 0,
-    image: item.image || "https://placehold.co/400x400",
+    image: item.image,
     alt: item.name,
     description: item.description,
     variants: ["Standard"],

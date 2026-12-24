@@ -76,18 +76,23 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>(() =>
     readStorage('shopease_cart_v1', INITIAL_CART)
   );
+
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     readStorage('shopease_wishlist_v1', INITIAL_WISHLIST)
   );
+
   const [orders, setOrders] = useState<OrderRecord[]>(() =>
     readStorage('shopease_orders_v1', INITIAL_ORDERS)
   );
+
   const [user, setUser] = useState<UserProfile | null>(() =>
     readStorage<UserProfile | null>('shopease_user_v1', null)
   );
+
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(() =>
     readStorage<string | null>('shopease_coupon_v1', null)
   );
+
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(() =>
     readStorage<string | null>('shopease_newsletter_v1', null)
   );
@@ -140,7 +145,11 @@ export default function App() {
 
   function showToast(msg: string) {
     setToastMessage(msg);
-    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
     }, 2600);
@@ -151,6 +160,7 @@ export default function App() {
       const existing = prev.find(
         (item) => item.productId === product.id && item.variant === variant
       );
+
       if (existing) {
         return prev.map((item) =>
           item.productId === product.id && item.variant === variant
@@ -158,8 +168,10 @@ export default function App() {
             : item
         );
       }
+
       return [...prev, { productId: product.id, variant, qty: 1 }];
     });
+
     showToast(`${product.name} added to cart`);
   }
 
@@ -177,17 +189,21 @@ export default function App() {
 
   function handleRemoveFromCart(productId: string, variant: string) {
     setCart((prev) =>
-      prev.filter((item) => !(item.productId === productId && item.variant === variant))
+      prev.filter(
+        (item) => !(item.productId === productId && item.variant === variant)
+      )
     );
   }
 
   function handleToggleWishlist(product: Product) {
     setWishlistIds((prev) => {
       const exists = prev.includes(product.id);
+
       if (exists) {
         showToast('Removed from wishlist');
         return prev.filter((id) => id !== product.id);
       }
+
       showToast('Saved to wishlist');
       return [...prev, product.id];
     });
@@ -195,20 +211,29 @@ export default function App() {
 
   function handleCopyCoupon(code: string) {
     setAppliedCoupon(code);
+
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).catch(() => {});
     }
+
     showToast(`Coupon ${code} copied & applied to cart`);
   }
 
   function handleShopOffers() {
     setActiveFilter('Offers');
+
     const el = document.getElementById('bestsellers');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
-  function handlePlaceOrder(draft: Omit<OrderRecord, 'id' | 'date' | 'status'>): OrderRecord {
+  function handlePlaceOrder(
+    draft: Omit<OrderRecord, 'id' | 'date' | 'status'>
+  ): OrderRecord {
     const nextNum = 1043 + orders.length;
+
     const newOrder: OrderRecord = {
       ...draft,
       id: `SE-2026-${nextNum}`,
@@ -219,14 +244,19 @@ export default function App() {
       }),
       status: 'Preparing Shipment',
     };
+
     setOrders((prev) => [newOrder, ...prev]);
     setCart([]);
     setAppliedCoupon(null);
+
     showToast(`Order #${newOrder.id} confirmed`);
+
     return newOrder;
   }
 
-  function handleOpenAccount(tab: 'profile' | 'orders' = 'profile') {
+  function handleOpenAccount(
+    tab: 'profile' | 'orders' = 'profile'
+  ) {
     setAccountTab(tab);
     setAccountOpen(true);
   }
@@ -234,25 +264,34 @@ export default function App() {
   function handleSubscribe(email: string) {
     setSubscribedEmail(email);
     setAppliedCoupon((prev) => prev ?? 'WELCOME15');
+
     showToast('Welcome! Code WELCOME15 applied to your account');
   }
 
+  // Display the first four MongoDB products in Trending Products
   const trendingProducts = useMemo(
-    () => products.filter((p) => p.isTrending),
+    () => products.slice(0, 4),
     [products]
   );
 
+  // Display MongoDB products according to the selected category
   const filteredCatalog = useMemo(() => {
     if (activeFilter === 'All') {
-      return products.filter((p) => p.isBestSeller);
+      return products.slice(0, 8);
     }
+
     if (activeFilter === 'Offers') {
       return products.filter((p) => Boolean(p.originalPrice));
     }
+
     return products.filter((p) => p.category === activeFilter);
   }, [activeFilter, products]);
 
-  const totalCartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalCartCount = cart.reduce(
+    (sum, item) => sum + item.qty,
+    0
+  );
+
   const isCustomFilter =
     activeFilter === 'Fashion' ||
     activeFilter === 'Accessories' ||
@@ -291,17 +330,26 @@ export default function App() {
               <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
                 Most Wanted This Week
               </span>
+
               <h2 className="font-display text-[28px] leading-[34px] md:text-[34px] md:leading-[40px] tracking-[-0.01em] font-semibold text-on-surface">
                 Trending Products
               </h2>
             </div>
+
             <p className="text-sm text-on-surface-variant">
               Selected by our editorial buyers
             </p>
           </div>
 
           {loadingProducts && <p>Loading products...</p>}
-          {productError && <p className="text-red-600">{productError}</p>}
+
+          {productError && (
+            <p className="text-red-600">{productError}</p>
+          )}
+
+          {!loadingProducts && !productError && products.length === 0 && (
+            <p>No products available.</p>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {trendingProducts.map((product) => (
@@ -335,6 +383,7 @@ export default function App() {
                     ? 'Customer Favorites'
                     : 'Department Selection'}
               </span>
+
               <h2 className="font-display text-[28px] leading-[34px] md:text-[34px] md:leading-[40px] tracking-[-0.01em] font-semibold text-on-surface">
                 {activeFilter === 'Offers'
                   ? 'Seasonal Offers'
@@ -351,6 +400,7 @@ export default function App() {
             >
               {FILTER_TABS.map((tab) => {
                 const active = activeFilter === tab.value;
+
                 return (
                   <button
                     key={tab.value}
@@ -368,6 +418,7 @@ export default function App() {
                   </button>
                 );
               })}
+
               {isCustomFilter && (
                 <button
                   type="button"
@@ -433,7 +484,9 @@ export default function App() {
         onRemove={handleToggleWishlist}
         onMoveToCart={(product) => {
           handleAddToCart(product, product.variants[0]);
-          setWishlistIds((prev) => prev.filter((id) => id !== product.id));
+          setWishlistIds((prev) =>
+            prev.filter((id) => id !== product.id)
+          );
         }}
         onOpenDetail={setSelectedProduct}
       />
@@ -441,7 +494,11 @@ export default function App() {
       <ProductDetailModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
-        isWishlisted={selectedProduct ? wishlistIds.includes(selectedProduct.id) : false}
+        isWishlisted={
+          selectedProduct
+            ? wishlistIds.includes(selectedProduct.id)
+            : false
+        }
         onToggleWishlist={handleToggleWishlist}
         onAddToCart={handleAddToCart}
       />
@@ -465,7 +522,9 @@ export default function App() {
       <InfoModal
         type={infoModal}
         onClose={() => setInfoModal(null)}
-        onSendSupport={() => showToast('Message sent — our concierge will reply shortly')}
+        onSendSupport={() =>
+          showToast('Message sent — our concierge will reply shortly')
+        }
       />
 
       {toastMessage && (
@@ -473,8 +532,14 @@ export default function App() {
           role="status"
           className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-primary text-on-primary shadow-lg flex items-center gap-2.5"
         >
-          <CheckCircle2 className="w-[18px] h-[18px] text-warm-gold shrink-0" aria-hidden="true" />
-          <span className="text-xs font-semibold">{toastMessage}</span>
+          <CheckCircle2
+            className="w-[18px] h-[18px] text-warm-gold shrink-0"
+            aria-hidden="true"
+          />
+
+          <span className="text-xs font-semibold">
+            {toastMessage}
+          </span>
         </div>
       )}
     </div>
