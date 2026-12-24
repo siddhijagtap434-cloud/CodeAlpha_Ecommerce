@@ -66,8 +66,9 @@ export interface Testimonial {
   location: string;
   rating: number;
 }
+
 export const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85';
+  'https://lh3.googleusercontent.com/aida/ALJJyrBsVhfVpbAN1E5S2xbh9QuVplmlI4ggdKcpA6SIbRgfv2v73_0NTvrMs8vCXLh8FOdpMGiIAtKTO8l49HYASjONu05Zl7Nw6hoxDjN0-D_d3ZthqYNusk_To0SM2-_cWYaPucNnZpa7GA_Fkn11MufJ9XcSjSHDnIhlSDQe2-x_AuE3xQ0YldgzZcbms5KYUFj5HRy7drRKh4icn7-ZYc7-knrufLvKIP1nBi_fiR_bq2gp1CU';
 
 export const PROMO_IMAGE =
   'https://lh3.googleusercontent.com/aida/ALJJyrBiTvIQOH0xbN1MU8--nRpkn0MT8wJ03fOFEFS1BLSZq3DBiNrEva68JdagO2XRT47QTjmgHOpzmpit4o6Vp2snX2qGJrq1SrXB7ybL9o0gr7IYgwyphLwsjRW1MOIVXeIIVK6EDr-d9vcyc__kqrBjcxRojcRU9iFTD5vtm1_g029VRdtJxPvYd4TgGy1Hh-T4F2MAdnllYHit5aiaIqsq2NNy3FjLCwjbfTzTofZ6zVljXZKJ';
@@ -77,42 +78,42 @@ export const CATEGORIES: Category[] = [
     name: 'Fashion',
     countLabel: '64 pieces',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA5MzGF7AEGURdWh26MPGKun3vivATPCLRk4Vz7xSk5Z1U08Vkdt3TqF2iJ6v859oWTi21Sw6l7YbH1y5M-F6aGXK--U4GtGCxYTvgFQ-686o6jB_bDJj4s3x5hcfkqbSq3tUFSSfUcrlizKQwcn2gLungz0swxgvr5bVwgS5cZ3xqIAmpW15arOLPYnM98g5sVDbNOl5pNl_ZAVGExH-43UKjqe371ZS-Y-WGnRbc6jahjSEk',
+      'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85',
     alt: 'Fashion collection',
   },
   {
     name: 'Electronics',
     countLabel: '28 devices',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCxHrPEeJUXwiWcZbrgBxGM1mE_hLH3qkL_GW0KwEdIKxxUIgJ0uhiX6KPV7LYDyMFjUaC0BbNtRMmkVGHKOe23OGrJOBMgMnOxaP-6cgjEPM55PYRE20EXq0nq6ALLQ9Tc6ez86p_U-aEcTovW9Q4D6RLa0FHfQvo_R6TBJXfGTeNj-nEuQFd15z_DtzRu98UWmnca8OgDuhopIRsUyOfPEJxRT1_vr27eVYZ5HkWUD-HAl97uSSjJUA',
+      'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85',
     alt: 'Electronics collection',
   },
   {
     name: 'Beauty',
     countLabel: '39 formulas',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBZj8_NYd5aBHd1vITkHfXDe2vjTzEjQ94rUtYk44dBpgVoQv_AMICSPzG0oEdL20CMwJu-8waKBEY3pFG7uIQpiAvX6_4Bs-mE0LcoRtOqIYcasVLU4n1RExgXbTmpQN0oG0OY3dxv1ipfduYBoi2v19x6W1JAx4TQ8pQsOlFWG8jirmWTlWO6kq4k4tfrFXKlJKjkpGvZEmht3VbMRiipBb3p2gYXFFz1sxQMZ9lYZn3fHA',
+      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85',
     alt: 'Beauty collection',
   },
   {
     name: 'Home & Living',
     countLabel: '42 objects',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDGSZFi6zg1BtBQMgVHfeauaFjzE_iOA_tMIx2BznSpFbx9-XAP8Bv4PjDlXt-1rDoS2s-esitm_48-d8mM7oYuUPkisFlMQ_tY36nzbHm22_AFpoOIFpI_b_-UG7OYti-gBjZsS1DoftpxhFuaDzjiYdYmRxT5ExFycJvKgBdsF-85G-YSXLO4cOa6EyLFvmx81ta07NvW8mYk8GY5dtjnQqDqdkkfsGxa-kyAuk1C3Q',
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
     alt: 'Home and Living collection',
   },
   {
     name: 'Accessories',
     countLabel: '51 pieces',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCc9S3bxfI2XRZSrD80QMlDWK7ek2qqUdhxrjl1x8Yj6-eLMoV-H8QVXNwOQUvk_b4HGJS80Zv6TxPWbCfjyWchQMm-x0Ty0aqq3V2z2EfN1mT5O1El4L1mI2GCNF9eWwq1WeTGKnxyd2qLCjVbrTzNFtIixbMHQOTrA3C6ebH4suTLhdQ06n_3cikxvTkfTJNzbff7POmvg_hjIdp5HmEIZfFIh4yt0SI_v_mRZltLtNd20XcIBTLcuQ',
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85',
     alt: 'Accessories collection',
   },
   {
     name: 'Footwear',
     countLabel: '33 pairs',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrB0cfViY8HnxS7sUX8bXm00f-ANRfd7OHYWn5O8KiK1vJvVaNHmJF8o3PqGb406JJ2al7e3RrG98jLLWWU6ExNm02sRshQ2m7MA0ziNczfasor9SGKPQU9Ag8hMxhGVPL7LX_pJaw5-tRrrINKuDDePN_LB4yoCQrnEbInTC31angdUxSD623iJjhuI-IIdg-sSc2CUFPAPTuU7gkyYJmG_OfXEm22kTbTt6Adu888aLXBuB5I',
+      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85',
     alt: 'Footwear collection',
   },
 ];
@@ -137,7 +138,7 @@ export const PRODUCTS: Product[] = [
     details: [
       '70% Virgin Wool, 30% Traceable Cashmere',
       'Relaxed tailored shoulder with notched lapel',
-      'Dry clean only · Wrapped in reusable linen tissue',
+      'Dry clean only -+ Wrapped in reusable linen tissue',
     ],
   },
   {
@@ -156,7 +157,7 @@ export const PRODUCTS: Product[] = [
     variants: ['Obsidian / Tan', 'Champagne / Espresso', 'Brushed Steel'],
     details: [
       'Swiss quartz chronograph movement',
-      '5 ATM water resistance · Scratch-proof sapphire glass',
+      '5 ATM water resistance -+ Scratch-proof sapphire glass',
       'Quick-release vegetable-tanned leather strap',
     ],
   },
@@ -177,7 +178,7 @@ export const PRODUCTS: Product[] = [
       'Sculptural task lamp crafted from matte-black powder-coated aluminum and solid brushed brass accents. Features an integrated rotary dimmer casting warm, glare-free illumination.',
     variants: ['Matte Noir / Brass', 'Warm Ivory / Brass'],
     details: [
-      '2700K warm LED · 3-stage touch dimmer',
+      '2700K warm LED -+ 3-stage touch dimmer',
       'Weighted travertine-balanced base',
       '2m braided fabric cord included',
     ],
@@ -239,7 +240,7 @@ export const PRODUCTS: Product[] = [
       'Concentrated cold-pressed elixir formulated with bakuchiol, rosehip seed oil, and stabilized vitamin C to restore luminosity and support the skin barrier without irritation.',
     variants: ['30 ml', '50 ml'],
     details: [
-      'Dermatologist tested · Vegan & fragrance-free',
+      'Dermatologist tested -+ Vegan & fragrance-free',
       'UV-protective apothecary amber glass bottle',
       'Sustainably harvested botanical actives',
     ],
