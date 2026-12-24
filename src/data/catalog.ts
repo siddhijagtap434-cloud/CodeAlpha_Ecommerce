@@ -68,10 +68,10 @@ export interface Testimonial {
 }
 
 export const HERO_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBsVhfVpbAN1E5S2xbh9QuVplmlI4ggdKcpA6SIbRgfv2v73_0NTvrMs8vCXLh8FOdpMGiIAtKTO8l49HYASjONu05Zl7Nw6hoxDjN0-D_d3ZthqYNusk_To0SM2-_cWYaPucNnZpa7GA_Fkn11MufJ9XcSjSHDnIhlSDQe2-x_AuE3xQ0YldgzZcbms5KYUFj5HRy7drRKh4icn7-ZYc7-knrufLvKIP1nBi_fiR_bq2gp1CU';
+  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85';
 
 export const PROMO_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBiTvIQOH0xbN1MU8--nRpkn0MT8wJ03fOFEFS1BLSZq3DBiNrEva68JdagO2XRT47QTjmgHOpzmpit4o6Vp2snX2qGJrq1SrXB7ybL9o0gr7IYgwyphLwsjRW1MOIVXeIIVK6EDr-d9vcyc__kqrBjcxRojcRU9iFTD5vtm1_g029VRdtJxPvYd4TgGy1Hh-T4F2MAdnllYHit5aiaIqsq2NNy3FjLCwjbfTzTofZ6zVljXZKJ';
+  'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=85';
 
 export const CATEGORIES: Category[] = [
   {
